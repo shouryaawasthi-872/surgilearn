@@ -3,6 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Clock, ShieldAlert, Wrench } from 'lucide-react';
 import api from '../services/api';
 import Breadcrumbs from '../components/Breadcrumbs';
+import StudyToolbar from '../components/StudyToolbar';
+import GlossaryText from '../components/GlossaryText';
+import QuizEngine from '../components/QuizEngine';
 
 const TABS = [
   { id: 'overview', label: 'Overview' },
@@ -16,6 +19,7 @@ const TABS = [
 export default function SurgeryDetailPage() {
   const { slug } = useParams();
   const [surgery, setSurgery] = useState(null);
+  const [simpleMode, setSimpleMode] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -65,8 +69,8 @@ export default function SurgeryDetailPage() {
       />
 
       {/* Surgery Header */}
-      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
+      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-tealsoft-50 dark:bg-teal-900/30 text-tealsoft-600 dark:text-teal-300">
             {surgery.difficultyLevel}
           </span>
@@ -75,7 +79,23 @@ export default function SurgeryDetailPage() {
           </span>
         </div>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{surgery.name}</h1>
-        <p className="text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{surgery.purpose}</p>
+        <StudyToolbar
+          itemType="surgery"
+          itemId={surgery._id}
+          title={surgery.name}
+          slug={surgery.slug}
+          simpleMode={simpleMode}
+          onToggleSimpleMode={() => setSimpleMode(!simpleMode)}
+          flashcards={
+            surgery.steps?.map((s) => ({
+              front: `Step ${s.order}: ${s.title}`,
+              back: s.simpleExplanation || s.explanation,
+            })) || []
+          }
+        />
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <GlossaryText text={simpleMode && surgery.simplePurpose ? surgery.simplePurpose : surgery.purpose} />
+        </p>
       </div>
 
       {/* Educational Disclaimer Banner on Every Surgery Page */}
@@ -225,21 +245,7 @@ export default function SurgeryDetailPage() {
       )}
 
       {activeTab === 'quiz' && (
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
-          <h2 className="font-semibold text-lg mb-2">Procedure Quiz ({surgery.quiz?.length || 0} Questions)</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
-            Interactive quiz engine with timers, hints, and score tracking arrives in Phase 4. Preview of questions:
-          </p>
-          <div className="space-y-3">
-            {surgery.quiz?.map((q, idx) => (
-              <div key={q._id || idx} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm">
-                <div className="font-medium text-slate-900 dark:text-white">
-                  {idx + 1}. {q.question}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <QuizEngine surgeryId={surgery._id} questions={surgery.quiz || []} />
       )}
     </div>
   );

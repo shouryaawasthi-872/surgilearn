@@ -11,6 +11,8 @@ import DiseaseDetailPage from './pages/DiseaseDetailPage';
 import SurgeryDetailPage from './pages/SurgeryDetailPage';
 import InstrumentLibraryPage from './pages/InstrumentLibraryPage';
 import InstrumentDetailPage from './pages/InstrumentDetailPage';
+import StudyPlanPage from './pages/StudyPlanPage';
+import SimulatorPage from './pages/SimulatorPage';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/surgeries/:slug" element={<SurgeryDetailPage />} />
           <Route path="/instruments" element={<InstrumentLibraryPage />} />
           <Route path="/instruments/:slug" element={<InstrumentDetailPage />} />
+          <Route path="/study-plan" element={<StudyPlanPage />} />
+          <Route path="/simulator" element={<SimulatorPage />} />
           <Route
             path="/dashboard"
             element={

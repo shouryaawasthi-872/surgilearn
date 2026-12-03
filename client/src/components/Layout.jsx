@@ -22,6 +22,8 @@ const navItems = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/body-systems', label: 'Body Systems', icon: Activity },
   { to: '/instruments', label: 'Instrument Library', icon: Wrench },
+  { to: '/study-plan', label: 'Study Plan', icon: BookOpen },
+  { to: '/simulator', label: 'Simulator', icon: Stethoscope },
   { to: '/dashboard', label: 'My Progress', icon: ClipboardList, protected: true },
 ];
 

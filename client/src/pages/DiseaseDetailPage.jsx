@@ -3,10 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Stethoscope } from 'lucide-react';
 import api from '../services/api';
 import Breadcrumbs from '../components/Breadcrumbs';
+import StudyToolbar from '../components/StudyToolbar';
+import GlossaryText from '../components/GlossaryText';
 
 export default function DiseaseDetailPage() {
   const { slug } = useParams();
   const [disease, setDisease] = useState(null);
+  const [simpleMode, setSimpleMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -50,9 +53,23 @@ export default function DiseaseDetailPage() {
         ].filter(Boolean)}
       />
 
-      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 shadow-sm">
+      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 shadow-sm space-y-4">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{disease.name}</h1>
-        <p className="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">{disease.overview}</p>
+        <StudyToolbar
+          itemType="disease"
+          itemId={disease._id}
+          title={disease.name}
+          slug={disease.slug}
+          simpleMode={simpleMode}
+          onToggleSimpleMode={() => setSimpleMode(!simpleMode)}
+          flashcards={[
+            { front: `What is ${disease.name}?`, back: disease.simpleOverview || disease.overview },
+            ...(disease.symptoms?.length ? [{ front: `Key symptoms of ${disease.name}?`, back: disease.symptoms.join(', ') }] : []),
+          ]}
+        />
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <GlossaryText text={simpleMode && disease.simpleOverview ? disease.simpleOverview : disease.overview} />
+        </p>
         {disease.diagnosis && (
           <div className="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm">
             <span className="font-semibold text-slate-800 dark:text-slate-200">Diagnosis: </span>
