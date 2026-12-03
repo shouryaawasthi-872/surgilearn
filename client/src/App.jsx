@@ -13,6 +13,7 @@ import InstrumentLibraryPage from './pages/InstrumentLibraryPage';
 import InstrumentDetailPage from './pages/InstrumentDetailPage';
 import StudyPlanPage from './pages/StudyPlanPage';
 import SimulatorPage from './pages/SimulatorPage';
+import DashboardPage from './pages/DashboardPage';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 
@@ -55,7 +56,7 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <ComingSoon title="Progress Dashboard" phase="Phase 5: Progress Tracking" />
+                <DashboardPage />
               </ProtectedRoute>
             }
           />
