@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, BookOpen, Clock, Flame, TrendingUp, AlertCircle } from 'lucide-react';
+import { Award, BookOpen, Clock, Download, Flame, TrendingUp, AlertCircle } from 'lucide-react';
+import { jsPDF } from 'jspdf';
 import {
   LineChart,
   Line,
@@ -77,17 +78,43 @@ export default function DashboardPage() {
     { title: 'Laparoscopic Cholecystectomy', to: '/surgeries/laparoscopic-cholecystectomy' },
   ];
 
+  const downloadCertificate = () => {
+    const doc = new jsPDF({ orientation: 'landscape' });
+    const certId = `SL-${Date.now().toString(36).toUpperCase()}`;
+    doc.setFontSize(26);
+    doc.text('SurgiLearn Certificate of Completion', 148, 45, { align: 'center' });
+    doc.setFontSize(14);
+    doc.text('This certifies that', 148, 70, { align: 'center' });
+    doc.setFontSize(22);
+    doc.text(user?.name || 'Student', 148, 90, { align: 'center' });
+    doc.setFontSize(14);
+    doc.text('has completed the SurgiLearn Surgical & Anatomy Study Module', 148, 112, { align: 'center' });
+    doc.setFontSize(11);
+    doc.text(`Date: ${new Date().toLocaleDateString()}   |   Certificate ID: ${certId}`, 148, 140, { align: 'center' });
+    doc.text('For educational use only. Not a substitute for professional medical training.', 148, 165, { align: 'center' });
+    doc.save(`SurgiLearn-Certificate-${certId}.pdf`);
+  };
+
   return (
     <div className="space-y-8">
       <Breadcrumbs items={[{ label: 'My Progress' }]} />
 
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-          Welcome back, {user?.name?.split(' ')[0]}
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400 mt-1">
-          Track your study completion, quiz performance, streaks, and weak topics.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+            Welcome back, {user?.name?.split(' ')[0]}
+          </h1>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">
+            Track your study completion, quiz performance, streaks, and weak topics.
+          </p>
+        </div>
+        <button
+          onClick={downloadCertificate}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium self-start"
+        >
+          <Download className="w-4 h-4" />
+          Download Certificate (PDF)
+        </button>
       </div>
 
       {/* Top KPI Cards */}

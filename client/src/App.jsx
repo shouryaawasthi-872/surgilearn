@@ -15,6 +15,7 @@ import StudyPlanPage from './pages/StudyPlanPage';
 import SimulatorPage from './pages/SimulatorPage';
 import DashboardPage from './pages/DashboardPage';
 import Explorer3DPage from './pages/Explorer3DPage';
+import AdminPage from './pages/AdminPage';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 
@@ -59,6 +60,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminPage />
               </ProtectedRoute>
             }
           />
