@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import useAuthStore from '../store/useAuthStore';
 import useThemeStore from '../store/useThemeStore';
+import SearchBar from './SearchBar';
 
 const navItems = [
   { to: '/', label: 'Home', icon: Home },
@@ -55,6 +56,8 @@ export default function Layout() {
             <span>SurgiLearn</span>
           </Link>
         </div>
+
+        <SearchBar />
 
         <div className="flex items-center gap-3">
           <button
@@ -125,16 +128,6 @@ export default function Layout() {
                 </NavLink>
               ))}
           </nav>
-
-          <div className="mt-8 p-4 rounded-2xl bg-tealsoft-50 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/50">
-            <div className="flex items-center gap-2 text-tealsoft-600 dark:text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">
-              <BookOpen className="w-4 h-4" />
-              Phase 1 Active
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Foundation, authentication, and database models are ready. Browse & study modules arrive in Phase 2.
-            </p>
-          </div>
         </aside>
 
         {/* Mobile backdrop */}

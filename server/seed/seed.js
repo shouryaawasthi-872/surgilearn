@@ -178,6 +178,66 @@ const seedDatabase = async () => {
         handlingAndSterilization: 'Available as single-use sterile plastic or autoclavable stainless steel.',
         commonVariants: ['Poole suction tip', 'Frazier suction tip'],
       },
+      {
+        name: 'Babcock Tissue Forceps',
+        slug: 'babcock-forceps',
+        category: 'Grasping',
+        description: 'Atraumatic, fenestrated grasping forceps with smooth rounded jaws for holding delicate tubular structures.',
+        simpleDescription: 'Gentle rounded clamps used to hold soft organs like the intestine or appendix without crushing them.',
+        howItIsUsed: 'Closed around tubular structures such as the appendix or fallopian tube for gentle traction.',
+        handlingAndSterilization: 'Autoclave unlocked; inspect ratchet teeth.',
+        commonVariants: ['Short Babcock', 'Laparoscopic Babcock'],
+      },
+      {
+        name: 'DeBakey Atraumatic Forceps',
+        slug: 'debakey-forceps',
+        category: 'Grasping',
+        description: 'Fine, non-crushing thumb forceps with longitudinal rib-like serrations for handling blood vessels and delicate tissue.',
+        simpleDescription: 'Precision tweezers with gentle grooves for holding blood vessels safely.',
+        howItIsUsed: 'Held like a pencil to stabilize tissue edges during dissection or suturing.',
+        handlingAndSterilization: 'Ultrasonic clean and steam sterilize.',
+        commonVariants: ['1.5 mm tip DeBakey', '2.0 mm tip DeBakey'],
+      },
+      {
+        name: 'Kelly Hemostatic Forceps',
+        slug: 'kelly-hemostat',
+        category: 'Grasping',
+        description: 'A ratcheted clamp with transverse serrations along the distal half of the jaws for occluding medium-sized blood vessels.',
+        simpleDescription: 'A locking clamp used to pinch blood vessels shut and stop bleeding.',
+        howItIsUsed: 'Clamped across a bleeding vessel prior to ligation or cautery.',
+        handlingAndSterilization: 'Autoclave with ratchet open.',
+        commonVariants: ['Curved Kelly', 'Straight Kelly'],
+      },
+      {
+        name: 'Army-Navy Retractor',
+        slug: 'army-navy-retractor',
+        category: 'Retracting',
+        description: 'A double-ended handheld retractor with different blade depths for retracting superficial wound edges.',
+        simpleDescription: 'A sturdy metal hand tool used to hold skin and muscle back so the surgeon can see.',
+        howItIsUsed: 'Held by an assistant to gently pull back skin and subcutaneous tissue.',
+        handlingAndSterilization: 'Standard steam autoclave.',
+        commonVariants: ['Parker retractor', 'Richardson retractor'],
+      },
+      {
+        name: 'Vitrectomy Cutter (23G / 25G)',
+        slug: 'vitrectomy-cutter',
+        category: 'Microsurgical',
+        description: 'A high-speed pneumatic guillotine cutter with integrated aspiration used to remove vitreous gel from the posterior segment.',
+        simpleDescription: 'A tiny high-speed cutter that safely removes cloudy or pulling gel from the back of the eye.',
+        howItIsUsed: 'Inserted through scleral trocars under microscope visualization to excise vitreous.',
+        handlingAndSterilization: 'Single-use sterile disposable probe.',
+        commonVariants: ['23-gauge cutter', '25-gauge cutter', '27-gauge cutter'],
+      },
+      {
+        name: 'Endolaser Probe',
+        slug: 'endolaser-probe',
+        category: 'Imaging',
+        description: 'A fiber-optic laser probe delivering targeted photocoagulation to the retina during vitreoretinal surgery.',
+        simpleDescription: 'A thin light-laser probe used to seal retinal tears from inside the eye.',
+        howItIsUsed: 'Directed toward retinal breaks to create chorioretinal adhesion.',
+        handlingAndSterilization: 'Single-use sterile fiber-optic probe.',
+        commonVariants: ['Curved endolaser', 'Illuminated endolaser'],
+      },
     ];
 
     const instruments = await Instrument.insertMany(instrumentsData);
@@ -227,8 +287,8 @@ const seedDatabase = async () => {
     digestiveSystem.organs.push(appendixOrgan._id);
     await Promise.all([eyeSystem.save(), digestiveSystem.save()]);
 
-    // 4. Seed 3 Diseases
-    const [cataract, glaucoma, appendicitis] = await Disease.insertMany([
+    // 4. Seed 6 Diseases
+    const [cataract, glaucoma, appendicitis, retinalDetachment, cholelithiasis, pepticUlcer] = await Disease.insertMany([
       {
         name: 'Cataract',
         slug: 'cataract',
@@ -277,10 +337,56 @@ const seedDatabase = async () => {
         prevention: ['No guaranteed prevention; high-fiber diet may reduce risk'],
         references: ['WSES Jerusalem Guidelines for Diagnosis and Treatment of Acute Appendicitis'],
       },
+      {
+        name: 'Rhegmatogenous Retinal Detachment',
+        slug: 'retinal-detachment',
+        bodySystem: eyeSystem._id,
+        organ: eyeOrgan._id,
+        overview: 'Separation of the neurosensory retina from the underlying retinal pigment epithelium due to a retinal tear.',
+        simpleOverview: 'The light-sensing layer at the back of the eye peels away from its support layer.',
+        causes: ['Posterior vitreous detachment', 'Ocular trauma', 'High myopia'],
+        symptoms: ['Sudden flashes of light', 'New floaters', 'Curtain or shadow over visual field'],
+        riskFactors: ['Severe nearsightedness', 'Previous eye surgery', 'Family history'],
+        diagnosis: 'Dilated indirect ophthalmoscopy and B-scan ocular ultrasound.',
+        treatmentOptions: ['Pars plana vitrectomy', 'Scleral buckle', 'Pneumatic retinopexy'],
+        complications: ['Permanent central vision loss if macula detaches'],
+        prevention: ['Prompt evaluation of new flashes and floaters'],
+        references: ['AAO Retinal Detachment Preferred Practice Pattern'],
+      },
+      {
+        name: 'Symptomatic Cholelithiasis (Gallstones)',
+        slug: 'cholelithiasis',
+        bodySystem: digestiveSystem._id,
+        overview: 'Formation of hardened cholesterol or pigment stones within the gallbladder causing biliary colic.',
+        simpleOverview: 'Hardened stones in the gallbladder that can block bile flow and cause upper belly pain.',
+        causes: ['Cholesterol supersaturation in bile', 'Gallbladder hypomotility'],
+        symptoms: ['Right upper quadrant pain after fatty meals', 'Nausea', 'Bloating'],
+        riskFactors: ['Obesity', 'Rapid weight loss', 'Female sex', 'Age over 40'],
+        diagnosis: 'Right upper quadrant abdominal ultrasound and liver function tests.',
+        treatmentOptions: ['Laparoscopic cholecystectomy', 'Dietary fat modification'],
+        complications: ['Acute cholecystitis', 'Choledocholithiasis', 'Gallstone pancreatitis'],
+        prevention: ['Gradual weight management', 'Balanced fiber-rich diet'],
+        references: ['SAGES Guidelines for the Clinical Application of Laparoscopic Biliary Tract Surgery'],
+      },
+      {
+        name: 'Peptic Ulcer Disease',
+        slug: 'peptic-ulcer-disease',
+        bodySystem: digestiveSystem._id,
+        overview: 'Mucosal defects in the stomach or proximal duodenum extending through the muscularis mucosae.',
+        simpleOverview: 'Sores in the lining of the stomach or upper small intestine.',
+        causes: ['Helicobacter pylori infection', 'Chronic NSAID use'],
+        symptoms: ['Burning epigastric pain', 'Indigestion', 'Nausea'],
+        riskFactors: ['NSAIDs', 'Smoking', 'H. pylori infection'],
+        diagnosis: 'Upper GI endoscopy (EGD) and H. pylori testing.',
+        treatmentOptions: ['Proton pump inhibitors', 'H. pylori eradication therapy'],
+        complications: ['GI bleeding', 'Perforation', 'Gastric outlet obstruction'],
+        prevention: ['Limit NSAIDs', 'Treat H. pylori'],
+        references: ['ACG Clinical Guideline: Management of Peptic Ulcer Disease'],
+      },
     ]);
 
-    // 5. Seed 2 Surgeries (including Cataract Surgery)
-    const [cataractSurgery, appendectomy] = await Surgery.insertMany([
+    // 5. Seed 4 Surgeries
+    const [cataractSurgery, appendectomy, vitrectomy, cholecystectomy] = await Surgery.insertMany([
       {
         name: 'Phacoemulsification Cataract Surgery',
         slug: 'phacoemulsification-cataract-surgery',
@@ -436,12 +542,117 @@ const seedDatabase = async () => {
           },
         ],
       },
+      {
+        name: 'Pars Plana Vitrectomy',
+        slug: 'pars-plana-vitrectomy',
+        bodySystem: eyeSystem._id,
+        linkedDiseases: [retinalDetachment._id],
+        purpose: 'Microsurgical removal of vitreous gel to relieve retinal traction and reattach the retina.',
+        simplePurpose: 'Removing the gel inside the back of the eye so the retina can be flattened and sealed.',
+        indications: ['Rhegmatogenous retinal detachment', 'Non-clearing vitreous hemorrhage'],
+        contraindications: ['Active ocular infection'],
+        preOpPreparation: ['Dilated fundus exam', 'Pupillary dilation', 'Peribulbar block'],
+        anesthesiaType: 'Peribulbar or general anesthesia',
+        difficultyLevel: 'Advanced',
+        estimatedStudyTime: 30,
+        steps: [
+          {
+            order: 1,
+            title: 'Microcannula Trocar Placement',
+            explanation: 'Three 23G/25G valved trocars are placed 3.5–4 mm posterior to the limbus.',
+            simpleExplanation: 'Three tiny ports are placed on the white of the eye.',
+            instrumentsUsed: [instBySlug['barraquer-eye-speculum']],
+            commonMistakes: ['Incorrect distance from limbus'],
+            safetyPoints: ['Verify infusion cannula tip is in the vitreous cavity before turning on fluid'],
+          },
+          {
+            order: 2,
+            title: 'Core & Peripheral Vitrectomy',
+            explanation: 'The high-speed vitrectomy cutter removes central and peripheral vitreous traction.',
+            simpleExplanation: 'The tiny cutter removes the pulling gel safely.',
+            instrumentsUsed: [instBySlug['vitrectomy-cutter']],
+            commonMistakes: ['Iatrogenic retinal break'],
+            safetyPoints: ['Use high cut rates near the mobile retina'],
+          },
+          {
+            order: 3,
+            title: 'Endolaser Photocoagulation',
+            explanation: 'An endolaser probe surrounds retinal tears with laser spots to create chorioretinal adhesion.',
+            simpleExplanation: 'A tiny laser seals the tear in the retina.',
+            instrumentsUsed: [instBySlug['endolaser-probe']],
+            commonMistakes: ['Over-treating near the macula'],
+            safetyPoints: ['Confirm retinal flattening before laser application'],
+          },
+        ],
+        postOpCare: ['Maintain prescribed head positioning', 'Use antibiotic and steroid drops'],
+        risks: ['Cataract progression', 'Elevated IOP', 'Recurrent detachment'],
+        recoveryTimeline: '2–6 weeks depending on gas tamponade.',
+        quiz: [
+          {
+            type: 'mcq',
+            question: 'Which instrument is used to seal retinal tears from inside the eye during vitrectomy?',
+            options: ['Sinskey Hook', 'Endolaser Probe', 'Keratome Blade', 'Kelly Hemostat'],
+            correctAnswer: 'Endolaser Probe',
+            hint: 'It delivers targeted photocoagulation.',
+            explanation: 'The endolaser probe applies laser photocoagulation around retinal breaks.',
+          },
+        ],
+      },
+      {
+        name: 'Laparoscopic Cholecystectomy',
+        slug: 'laparoscopic-cholecystectomy',
+        bodySystem: digestiveSystem._id,
+        linkedDiseases: [cholelithiasis._id],
+        purpose: 'Minimally invasive removal of the gallbladder for symptomatic gallstones.',
+        simplePurpose: 'Removing the gallbladder through small keyhole cuts.',
+        indications: ['Symptomatic cholelithiasis', 'Acute cholecystitis'],
+        contraindications: ['Uncorrectable coagulopathy', 'Suspected gallbladder carcinoma'],
+        preOpPreparation: ['NPO status', 'Prophylactic antibiotics', 'DVT prophylaxis'],
+        anesthesiaType: 'General endotracheal anesthesia',
+        difficultyLevel: 'Intermediate',
+        estimatedStudyTime: 25,
+        steps: [
+          {
+            order: 1,
+            title: 'Port Placement & Pneumoperitoneum',
+            explanation: 'Four laparoscopic trocars are placed after establishing CO2 pneumoperitoneum.',
+            simpleExplanation: 'Small keyhole ports are placed in the upper abdomen.',
+            instrumentsUsed: [instBySlug['no-15-scalpel'], instBySlug['laparoscopic-trocar'], instBySlug['laparoscopic-endoscope']],
+            commonMistakes: ['Vascular injury on initial entry'],
+            safetyPoints: ['Insert ports under direct vision'],
+          },
+          {
+            order: 2,
+            title: 'Critical View of Safety',
+            explanation: 'Maryland dissector clears Calot triangle until only the cystic duct and artery enter the gallbladder.',
+            simpleExplanation: 'The two tubes leading to the gallbladder are clearly identified before cutting.',
+            instrumentsUsed: [instBySlug['maryland-dissector'], instBySlug['babcock-forceps']],
+            commonMistakes: ['Misidentifying the common bile duct'],
+            safetyPoints: ['Always achieve the Critical View of Safety before clipping'],
+          },
+        ],
+        postOpCare: ['Early ambulation', 'Low-fat diet initially'],
+        risks: ['Bile duct injury', 'Bleeding', 'Port-site infection'],
+        recoveryTimeline: '1–2 weeks for full return to normal activities.',
+        quiz: [
+          {
+            type: 'true_false',
+            question: 'Achieving the Critical View of Safety helps prevent bile duct injury.',
+            options: ['True', 'False'],
+            correctAnswer: 'True',
+            hint: 'It confirms the cystic duct and artery anatomy.',
+            explanation: 'The Critical View of Safety is the standard method to avoid misidentifying the common bile duct.',
+          },
+        ],
+      },
     ]);
 
     // Link surgeries back to diseases
     cataract.relatedSurgeries.push(cataractSurgery._id);
     appendicitis.relatedSurgeries.push(appendectomy._id);
-    await Promise.all([cataract.save(), appendicitis.save()]);
+    retinalDetachment.relatedSurgeries.push(vitrectomy._id);
+    cholelithiasis.relatedSurgeries.push(cholecystectomy._id);
+    await Promise.all([cataract.save(), appendicitis.save(), retinalDetachment.save(), cholelithiasis.save()]);
 
     // 6. Seed Sample Users (1 Student, 1 Admin)
     await User.create([

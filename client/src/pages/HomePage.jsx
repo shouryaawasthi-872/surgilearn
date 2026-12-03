@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, ArrowRight, BookOpen, ShieldCheck, Stethoscope, Wrench } from 'lucide-react';
 import useAuthStore from '../store/useAuthStore';
+import api from '../services/api';
 
 const features = [
   {
@@ -28,6 +30,20 @@ const features = [
 
 export default function HomePage() {
   const { user } = useAuthStore();
+  const [stats, setStats] = useState({ bodySystems: 0, diseases: 0, surgeries: 0, instruments: 0 });
+
+  useEffect(() => {
+    api.get('/stats').then((res) => setStats(res.data)).catch(() => {});
+  }, []);
+
+  const dynamicFeatures = features.map((f) =>
+    f.title === 'Surgical Instrument Library'
+      ? {
+          ...f,
+          description: `Master ${stats.instruments > 0 ? stats.instruments : 'essential'} surgical instruments with usage notes, sterilization standards, and side-by-side comparisons.`,
+        }
+      : f
+  );
 
   return (
     <div className="space-y-10">
@@ -79,7 +95,7 @@ export default function HomePage() {
 
       {/* Feature Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {features.map(({ title, description, icon: Icon, to, color }) => (
+        {dynamicFeatures.map(({ title, description, icon: Icon, to, color }) => (
           <Link
             key={title}
             to={to}

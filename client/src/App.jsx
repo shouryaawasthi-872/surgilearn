@@ -5,6 +5,12 @@ import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
+import BodySystemsPage from './pages/BodySystemsPage';
+import BodySystemDetailPage from './pages/BodySystemDetailPage';
+import DiseaseDetailPage from './pages/DiseaseDetailPage';
+import SurgeryDetailPage from './pages/SurgeryDetailPage';
+import InstrumentLibraryPage from './pages/InstrumentLibraryPage';
+import InstrumentDetailPage from './pages/InstrumentDetailPage';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 
@@ -35,14 +41,12 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
-          <Route
-            path="/body-systems"
-            element={<ComingSoon title="Body Systems" phase="Phase 2: Browse & Study" />}
-          />
-          <Route
-            path="/instruments"
-            element={<ComingSoon title="Instrument Library" phase="Phase 2: Browse & Study" />}
-          />
+          <Route path="/body-systems" element={<BodySystemsPage />} />
+          <Route path="/body-systems/:slug" element={<BodySystemDetailPage />} />
+          <Route path="/diseases/:slug" element={<DiseaseDetailPage />} />
+          <Route path="/surgeries/:slug" element={<SurgeryDetailPage />} />
+          <Route path="/instruments" element={<InstrumentLibraryPage />} />
+          <Route path="/instruments/:slug" element={<InstrumentDetailPage />} />
           <Route
             path="/dashboard"
             element={
