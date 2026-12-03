@@ -24,6 +24,7 @@ const navItems = [
   { to: '/instruments', label: 'Instrument Library', icon: Wrench },
   { to: '/study-plan', label: 'Study Plan', icon: BookOpen },
   { to: '/simulator', label: 'Simulator', icon: Stethoscope },
+  { to: '/explore-3d', label: '3D Explorer', icon: Activity },
   { to: '/dashboard', label: 'My Progress', icon: ClipboardList, protected: true },
 ];
 

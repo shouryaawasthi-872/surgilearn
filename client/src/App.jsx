@@ -14,6 +14,7 @@ import InstrumentDetailPage from './pages/InstrumentDetailPage';
 import StudyPlanPage from './pages/StudyPlanPage';
 import SimulatorPage from './pages/SimulatorPage';
 import DashboardPage from './pages/DashboardPage';
+import Explorer3DPage from './pages/Explorer3DPage';
 import useAuthStore from './store/useAuthStore';
 import useThemeStore from './store/useThemeStore';
 
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/instruments/:slug" element={<InstrumentDetailPage />} />
           <Route path="/study-plan" element={<StudyPlanPage />} />
           <Route path="/simulator" element={<SimulatorPage />} />
+          <Route path="/explore-3d" element={<Explorer3DPage />} />
           <Route
             path="/dashboard"
             element={
